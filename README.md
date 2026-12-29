@@ -1,1 +1,52 @@
-# 3d-portfolio
+# Benny's portfolio
+
+One long page: a hello, about me, a room with a computer that holds the projects, a matatu that carries the posters,
+a piano you can play, and a flower with a contact form. Built with Next.js and React.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 20.9 or newer.
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+## Receive messages from the contact form
+
+1. Make a free account at [resend.com](https://resend.com) with the address where the messages should arrive.
+2. In Resend, create an API key.
+3. On Vercel, open the project, then Settings, Environment Variables, and add:
+   - `RESEND_API_KEY`: the key from step 2
+   - `CONTACT_TO_EMAIL`: the address from step 1
+4. Redeploy, and send yourself a message.
+
+To test it on your own computer, copy `.env.example` to `.env.local` and fill in the same two values. That file never goes
+to GitHub. Without your own domain, Resend only delivers to the address of the Resend account itself, which is all this
+form needs. Once you have a domain there, set `CONTACT_FROM_EMAIL` too.
+
+## Where things are
+
+| Folder | What is in it |
+| --- | --- |
+| `content/` | Every word, date, link and measurement, once for the desktop page and once for the phone page |
+| `components/desktop`, `components/phone` | The layout of each section |
+| `components/Site.tsx`, `lib/fit.ts` | Choose the desktop or phone page and fit it to the window |
+| `lib/engine/` | The movement: one file per section |
+| `app/api/contact/` | Sends the contact form |
+| `public/films`, `public/sounds` | The 3D films, frame by frame, and the recordings |
+| `public/projects/` | The pages shown inside the project windows |
+
+Some text also sits directly in `components/`. If you change a line, search for it in the whole project: the desktop and
+phone pages each have their own copy, and `Lens.jsx` holds the copy seen through the glass cursor.
+
+## Credits
+
+Piano recording: [Salamander Grand](https://sfzinstruments.github.io/pianos/salamander) by Alexander Holm,
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Fonts: Anybody, Instrument Sans, Nunito and Outfit, under the
+SIL Open Font License (`public/fonts/LICENSES.txt`).

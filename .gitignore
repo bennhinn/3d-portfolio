@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+.vercel
+.DS_Store
+*.log
+*.tsbuildinfo
+next-env.d.ts
+
+# keys and addresses stay on your computer and in Vercel, never on GitHub
+.env
+.env.*
+!.env.example
+
+# written again by next dev each time
+AGENTS.md
+CLAUDE.md

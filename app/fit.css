@@ -1,0 +1,162 @@
+/* The window, and how the design sits in it. The numbers come from lib/fit.ts. */
+html,
+body {
+  height: 100%;
+  background: #0c0c0d;
+}
+body {
+  overflow: hidden;
+}
+.wait body {
+  visibility: hidden;
+}
+.view {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.view > .stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--vw);
+  height: var(--vh);
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+  background: #0c0c0d;
+  color: #f6f7f9;
+  font-family: "Instrument Sans", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.sheet {
+  position: relative;
+  width: var(--vw);
+  overflow: clip;
+}
+.page {
+  position: absolute;
+  left: var(--gx);
+  top: var(--py);
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* a full-screen scene: .box is the design's own frame, .cover the pictures and what is pinned to them */
+.box {
+  position: absolute;
+  left: var(--gx);
+  top: var(--gy);
+  width: calc(var(--vw) - 2 * var(--gx));
+  height: calc(var(--vh) - 2 * var(--gy));
+  pointer-events: none;
+}
+:where(.box > *, .cover > *) {
+  pointer-events: auto;
+}
+.box.ui {
+  transform: var(--ui);
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.cover {
+  pointer-events: none;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--edge);
+  background: linear-gradient(
+    90deg,
+    #0c0c0d,
+    rgba(12, 12, 13, 0) 9%,
+    rgba(12, 12, 13, 0) 91%,
+    #0c0c0d
+  );
+}
+.cover.work {
+  --edge: var(--edge-work);
+  transform: var(--film-work);
+}
+.cover.posters {
+  --edge: var(--edge-posters);
+  transform: var(--film-posters);
+}
+.cover.music {
+  --edge: var(--edge-music);
+  transform: var(--film-music);
+}
+.cover.contact {
+  --edge: var(--edge-contact);
+  transform: var(--film-contact);
+}
+.cn .out {
+  bottom: calc(42px + var(--lost) / 0.9 - min(16px, var(--lost)));
+}
+.cq .out {
+  bottom: max(34px, var(--lost) + 8px);
+}
+.cq .lit {
+  height: calc(170px + var(--lost));
+}
+.r-veil,
+.r-tv {
+  inset: calc(var(--gy) * -1 - 60px) calc(var(--gx) * -1 - 60px);
+}
+.r-tv {
+  padding-top: calc(var(--gy) + 60px);
+}
+
+/* the contact form while it is sending, and when it could not */
+.stage .trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.oops {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffb3bd;
+}
+.oops:empty {
+  display: none;
+}
+.cq .oops {
+  font-size: 15px;
+}
+.stage .go[disabled] {
+  opacity: 0.7;
+  cursor: default;
+  transform: none;
+}
+
+/* a browser may nudge a box to bring a focused field into view; these never move */
+.cn,
+.cq,
+.cn .pane,
+.cq .card,
+.den > div,
+.road > div,
+.hall > div,
+.bed > div {
+  overflow: clip !important;
+}
