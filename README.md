@@ -3,6 +3,38 @@
 One long page: a hello, about me, a room with a computer that holds the projects, a matatu that carries the posters,
 a piano you can play, and a flower with a contact form. Built with Next.js and React.
 
+![The name Benny in large glass letters that stretch and move around a 3D portrait](docs/media/hero.gif)
+
+## A look around
+
+### About me
+
+![The About me section with an introduction and an ID badge](docs/media/about.jpg)
+
+### Work
+
+Scroll into the room, go into the computer, and open a project from the dock.
+
+![The view zooms from a 3D room into its computer, then the Seatly project opens](docs/media/work.gif)
+
+### Posters
+
+A matatu drives in and carries the posters past.
+
+![A red matatu drives in and its windows scroll through event posters](docs/media/posters.gif)
+
+### Music
+
+![A red and black grand piano with a button that plays Amazing Grace](docs/media/music.jpg)
+
+### Contact
+
+![A red flower blooms and a contact form appears over it](docs/media/contact.gif)
+
+### On a phone
+
+![Four phone screens: the hello, the work room, the matatu and the contact card](docs/media/phone.jpg)
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) 20.9 or newer.
