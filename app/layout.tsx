@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./site.css";
 import "./fit.css";
 
-const address = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+// Netlify sets URL while it builds, and Vercel sets its own. Link previews need the full address.
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const address = process.env.URL || (vercel ? `https://${vercel}` : "http://localhost:3000");
 const about = "Benny makes software, posters and music in Nairobi, Kenya.";
 
 export const metadata: Metadata = {

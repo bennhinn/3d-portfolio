@@ -2,15 +2,19 @@ node_modules
 .next
 out
 .vercel
+.netlify
 .DS_Store
 *.log
 *.tsbuildinfo
 next-env.d.ts
 
-# keys and addresses stay on your computer and in Vercel, never on GitHub
+# keys and addresses stay on your computer and in Netlify, never on GitHub
 .env
 .env.*
 
 # written again by next dev each time
 AGENTS.md
 CLAUDE.md
+
+# nested copy with its own git repository
+/3d-portfolio/

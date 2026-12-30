@@ -49,16 +49,25 @@ npm run dev
 
 Then open http://localhost:3000.
 
+## Deploy on Netlify
+
+1. In [Netlify](https://app.netlify.com), choose Add new project, then Import an existing project, and pick this
+   repository from GitHub.
+2. Leave the build settings as Netlify fills them in (`npm run build`, publish directory `.next`).
+3. Add the two variables below, then deploy.
+
+Every push to `main` deploys again.
+
 ## Receive messages from the contact form
 
 1. Make a free account at [resend.com](https://resend.com) with the address where the messages should arrive.
 2. In Resend, create an API key.
-3. On Vercel, open the project, then Settings, Environment Variables, and add:
+3. On Netlify, open the project, then Project configuration, Environment variables, and add:
    - `RESEND_API_KEY`: the key from step 2
    - `CONTACT_TO_EMAIL`: the address from step 1
-4. Redeploy, and send yourself a message.
+4. Under Deploys, trigger a new deploy, and send yourself a message.
 
-To test it on your own computer, copy `.env.example` to `.env.local` and fill in the same two values. That file never goes
+To test it on your own computer, make a file named `.env.local` with the same two values. That file never goes
 to GitHub. Without your own domain, Resend only delivers to the address of the Resend account itself, which is all this
 form needs. Once you have a domain there, set `CONTACT_FROM_EMAIL` too.
 
