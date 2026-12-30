@@ -78,7 +78,7 @@ export default class Engine extends Everything {
           aria-label="The page"
         >
           <div className="sheet" style={{ height: `calc(${cfg.page.tall}px + var(--more))` }}>
-            <div className="page" style={{ width: cfg.W, height: cfg.page.tall }}>
+            <div className={this.open ? "page" : "page later"} style={{ width: cfg.W, height: cfg.page.tall }}>
               {parts.map((draw, i) => (i > 0 || this.glass() ? <Part key={i} v={v} draw={draw} /> : null))}
             </div>
           </div>

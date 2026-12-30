@@ -211,7 +211,7 @@ export default function Hero({ v }) {
           style={{ position: "absolute", inset: "0", overflow: "hidden" }}
         >
           <img
-            src="/hero/head-1.webp"
+            src="/hero/head-rest.webp"
             alt=""
             decoding="sync"
             draggable="false"
@@ -219,99 +219,32 @@ export default function Hero({ v }) {
               position: "absolute",
               left: "0",
               top: "0",
-              width: "1666.75px",
-              height: "1728.90px",
+              width: "333.35px",
+              height: "432.23px",
               maxWidth: "none",
-              opacity: v.o0,
-              transform: v.cell,
-            }}
-            fetchPriority="low"
-          />
-          <img
-            src="/hero/head-2.webp"
-            alt=""
-            decoding="sync"
-            draggable="false"
-            style={{
-              position: "absolute",
-              left: "0",
-              top: "0",
-              width: "1666.75px",
-              height: "1728.90px",
-              maxWidth: "none",
-              opacity: v.o1,
-              transform: v.cell,
-            }}
-            fetchPriority="low"
-          />
-          <img
-            src="/hero/head-3.webp"
-            alt=""
-            decoding="sync"
-            draggable="false"
-            style={{
-              position: "absolute",
-              left: "0",
-              top: "0",
-              width: "1666.75px",
-              height: "1728.90px",
-              maxWidth: "none",
-              opacity: v.o2,
-              transform: v.cell,
+              opacity: v.rest,
             }}
             fetchPriority="high"
           />
-          <img
-            src="/hero/head-4.webp"
-            alt=""
-            decoding="sync"
-            draggable="false"
-            style={{
-              position: "absolute",
-              left: "0",
-              top: "0",
-              width: "1666.75px",
-              height: "1728.90px",
-              maxWidth: "none",
-              opacity: v.o3,
-              transform: v.cell,
-            }}
-            fetchPriority="low"
-          />
-          <img
-            src="/hero/head-5.webp"
-            alt=""
-            decoding="sync"
-            draggable="false"
-            style={{
-              position: "absolute",
-              left: "0",
-              top: "0",
-              width: "1666.75px",
-              height: "1728.90px",
-              maxWidth: "none",
-              opacity: v.o4,
-              transform: v.cell,
-            }}
-            fetchPriority="low"
-          />
-          <img
-            src="/hero/head-6.webp"
-            alt=""
-            decoding="sync"
-            draggable="false"
-            style={{
-              position: "absolute",
-              left: "0",
-              top: "0",
-              width: "1666.75px",
-              height: "1728.90px",
-              maxWidth: "none",
-              opacity: v.o5,
-              transform: v.cell,
-            }}
-            fetchPriority="low"
-          />
+          {(v.heads || []).map((h) => (
+            <img
+              key={h.src}
+              src={h.src}
+              alt=""
+              decoding="sync"
+              draggable="false"
+              style={{
+                position: "absolute",
+                left: "0",
+                top: "0",
+                width: "1666.75px",
+                height: "1728.90px",
+                maxWidth: "none",
+                opacity: h.on,
+                transform: v.cell,
+              }}
+            />
+          ))}
         </div>
         <button
           type="button"

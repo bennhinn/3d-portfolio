@@ -160,3 +160,13 @@ body {
 .bed > div {
   overflow: clip !important;
 }
+
+/* The pictures behind things further down the page wait until the first screen has been drawn: browsers have no
+   loading="lazy" for backgrounds. Without scripts nothing would ever take .later away, so then they load at once. */
+@media (scripting: enabled) {
+  .page.later [style*="/about/"],
+  .page.later [style*="/work/"],
+  .page.later [style*="/posters/"] {
+    background-image: none !important;
+  }
+}

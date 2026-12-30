@@ -27,6 +27,7 @@
     {
       "kind": "poster",
       "sheet": "/hero/poster.webp",
+      "still": "/hero/poster-rest.webp",
       "src": "",
       "blur": "/hero/poster-blur.webp",
       "x": 46,
@@ -41,6 +42,7 @@
     {
       "kind": "cans",
       "sheet": "/hero/cans.webp",
+      "still": "/hero/cans-rest.webp",
       "src": "",
       "blur": "/hero/cans-blur.webp",
       "x": 314,
@@ -55,6 +57,7 @@
     {
       "kind": "code",
       "sheet": "/hero/code.webp",
+      "still": "/hero/code-rest.webp",
       "src": "",
       "blur": "/hero/code-blur.webp",
       "x": 72,
@@ -69,6 +72,7 @@
     {
       "kind": "keys",
       "sheet": "/hero/keys.webp",
+      "still": "/hero/keys-rest.webp",
       "src": "",
       "blur": "/hero/keys-blur.webp",
       "x": 320,
